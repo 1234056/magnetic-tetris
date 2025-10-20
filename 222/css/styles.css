@@ -1,0 +1,1071 @@
+/* 磁性俄罗斯方块游戏样式 */
+
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #ffffff;
+    overflow-x: auto;
+    min-height: 100vh;
+}
+
+/* 磁性方块颜色定义 */
+.magnetic-north {
+    background: rgba(100, 181, 246, 0.8) !important;
+    border: 2px solid #64B5F6;
+    box-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+    transition: all 0.3s ease;
+}
+
+.magnetic-north:hover {
+    box-shadow: 0 0 20px rgba(100, 181, 246, 0.8);
+    transform: scale(1.05);
+}
+
+.magnetic-south {
+    background: rgba(239, 83, 80, 0.8) !important;
+    border: 2px solid #EF5350;
+    box-shadow: 0 0 10px rgba(239, 83, 80, 0.5);
+    transition: all 0.3s ease;
+}
+
+.magnetic-south:hover {
+    box-shadow: 0 0 20px rgba(239, 83, 80, 0.8);
+    transform: scale(1.05);
+}
+
+.magnetic-neutral {
+    background: rgba(158, 158, 158, 0.8) !important;
+    border: 2px solid #9E9E9E;
+    box-shadow: 0 0 5px rgba(158, 158, 158, 0.3);
+    transition: all 0.3s ease;
+}
+
+.magnetic-neutral:hover {
+    box-shadow: 0 0 15px rgba(158, 158, 158, 0.6);
+    transform: scale(1.05);
+}
+
+/* 磁性方块样式 */
+.n-pole-block {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border: 2px solid #60a5fa;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.n-pole-block:hover {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8), inset 0 0 15px rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.n-pole-block::before {
+    content: 'N';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 0.8em;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.s-pole-block {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border: 2px solid #f87171;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.s-pole-block:hover {
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.8), inset 0 0 15px rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.s-pole-block::before {
+    content: 'S';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 0.8em;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.neutral-block {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    border: 2px solid #9ca3af;
+    box-shadow: 0 0 10px rgba(107, 114, 128, 0.3), inset 0 0 5px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.neutral-block:hover {
+    box-shadow: 0 0 20px rgba(107, 114, 128, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+/* 磁性效果动画 */
+.magnetic-attraction {
+    animation: magneticPull 0.3s ease-in-out;
+}
+
+.magnetic-repulsion {
+    animation: magneticPush 0.3s ease-in-out;
+}
+
+.magnetic-field {
+    animation: magneticField 2s ease-in-out infinite;
+}
+
+@keyframes magneticPull {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); box-shadow: 0 0 25px rgba(59, 130, 246, 0.8); }
+    100% { transform: scale(1); }
+}
+
+@keyframes magneticPush {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); box-shadow: 0 0 25px rgba(239, 68, 68, 0.8); }
+    100% { transform: scale(1); }
+}
+
+@keyframes magneticField {
+    0%, 100% { 
+        box-shadow: 0 0 15px rgba(147, 51, 234, 0.3);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 25px rgba(147, 51, 234, 0.6);
+        transform: scale(1.02);
+    }
+}
+
+/* 方块悬浮效果 */
+.floating-block {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+/* 连击效果 */
+.combo-effect {
+    animation: comboFlash 0.5s ease-in-out;
+}
+
+@keyframes comboFlash {
+    0%, 100% { background-color: transparent; }
+    50% { background-color: rgba(255, 215, 0, 0.3); }
+}
+
+/* 游戏画布样式 */
+#gameCanvas {
+    border: 3px solid #444;
+    border-radius: 8px;
+    background: #000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* 确保canvas与div完全重叠对齐 */
+#gameCanvas canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 5px;
+}
+
+#gameCanvas:hover {
+    box-shadow: 0 0 30px rgba(100, 181, 246, 0.3);
+    border-color: #64B5F6;
+}
+
+/* 下一个方块预览 */
+#nextPieceCanvas {
+    border: 2px solid #333;
+    border-radius: 6px;
+    background: #111;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+#nextPieceCanvas:hover {
+    border-color: #64B5F6;
+    box-shadow: 0 0 15px rgba(100, 181, 246, 0.3);
+}
+
+/* 游戏信息面板 */
+.game-info {
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.game-info:hover {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.score-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #64B5F6;
+    text-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+    transition: all 0.3s ease;
+}
+
+.score-display:hover {
+    text-shadow: 0 0 20px rgba(100, 181, 246, 0.8);
+    transform: scale(1.05);
+}
+
+.level-display {
+    font-size: 1.5rem;
+    color: #EF5350;
+    text-shadow: 0 0 10px rgba(239, 83, 80, 0.5);
+    transition: all 0.3s ease;
+}
+
+.level-display:hover {
+    text-shadow: 0 0 20px rgba(239, 83, 80, 0.8);
+    transform: scale(1.05);
+}
+
+.lines-display {
+    font-size: 1.2rem;
+    color: #9E9E9E;
+    transition: all 0.3s ease;
+}
+
+.lines-display:hover {
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* 磁性状态指示器 */
+.magnetic-indicator {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 5px 0;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.magnetic-indicator:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.magnetic-indicator.north {
+    background: rgba(100, 181, 246, 0.2);
+    border: 1px solid #64B5F6;
+    color: #64B5F6;
+}
+
+.magnetic-indicator.north:hover {
+    background: rgba(100, 181, 246, 0.3);
+    box-shadow: 0 0 20px rgba(100, 181, 246, 0.5);
+}
+
+.magnetic-indicator.south {
+    background: rgba(239, 83, 80, 0.2);
+    border: 1px solid #EF5350;
+    color: #EF5350;
+}
+
+.magnetic-indicator.south:hover {
+    background: rgba(239, 83, 80, 0.3);
+    box-shadow: 0 0 20px rgba(239, 83, 80, 0.5);
+}
+
+.magnetic-indicator.neutral {
+    background: rgba(158, 158, 158, 0.2);
+    border: 1px solid #9E9E9E;
+    color: #9E9E9E;
+}
+
+.magnetic-indicator.neutral:hover {
+    background: rgba(158, 158, 158, 0.3);
+    box-shadow: 0 0 20px rgba(158, 158, 158, 0.5);
+}
+
+/* 控制按钮样式 */
+button { color: white; }
+.control-btn {
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.2), rgba(100, 181, 246, 0.1));
+    border: 1px solid rgba(100, 181, 246, 0.3);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.control-btn:hover::before {
+    left: 100%;
+}
+
+.control-btn:hover {
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.3), rgba(100, 181, 246, 0.2));
+    border-color: rgba(100, 181, 246, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(100, 181, 246, 0.3);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 5px 15px rgba(100, 181, 246, 0.2);
+}
+
+.control-btn.danger {
+    background: linear-gradient(135deg, rgba(239, 83, 80, 0.2), rgba(239, 83, 80, 0.1));
+    border-color: rgba(239, 83, 80, 0.3);
+    color: white;
+}
+
+.control-btn.danger:hover {
+    background: linear-gradient(135deg, rgba(239, 83, 80, 0.3), rgba(239, 83, 80, 0.2));
+    border-color: rgba(239, 83, 80, 0.5);
+    box-shadow: 0 10px 25px rgba(239, 83, 80, 0.3);
+}
+
+.control-btn.success {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.1));
+    border-color: rgba(34, 197, 94, 0.3);
+    color: white;
+}
+
+.control-btn.success:hover {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.2));
+    border-color: rgba(34, 197, 94, 0.5);
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
+}
+
+.control-btn.primary {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(147, 51, 234, 0.1));
+    border-color: rgba(147, 51, 234, 0.3);
+    color: white;
+}
+
+.control-btn.primary:hover {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(147, 51, 234, 0.2));
+    border-color: rgba(147, 51, 234, 0.5);
+    box-shadow: 0 10px 25px rgba(147, 51, 234, 0.3);
+}
+
+/* 导航按钮样式 */
+.nav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.nav-btn.active {
+    background: rgba(100, 181, 246, 0.3);
+    border-color: #64B5F6;
+    color: #64B5F6;
+    box-shadow: 0 0 20px rgba(100, 181, 246, 0.3);
+}
+
+/* 设置滑块样式 */
+.setting-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: all 0.3s ease;
+}
+
+.setting-slider:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.setting-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #64B5F6;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+    transition: all 0.3s ease;
+}
+
+.setting-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(100, 181, 246, 0.8);
+}
+
+.setting-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #64B5F6;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+    transition: all 0.3s ease;
+}
+
+.setting-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(100, 181, 246, 0.8);
+}
+
+/* 排行榜样式 */
+.leaderboard-entry {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.leaderboard-entry:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.leaderboard-rank {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #64B5F6;
+    min-width: 40px;
+}
+
+.leaderboard-score {
+    font-size: 1.1rem;
+    color: #EF5350;
+    font-weight: 600;
+}
+
+/* 游戏结束模态框 */
+.game-over-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.game-over-content {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.game-over-title {
+    font-size: 2.5rem;
+    color: #EF5350;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(239, 83, 80, 0.5);
+}
+
+.final-score {
+    font-size: 1.8rem;
+    color: #64B5F6;
+    margin-bottom: 30px;
+    text-shadow: 0 0 15px rgba(100, 181, 246, 0.5);
+}
+
+/* 触摸控制按钮 */
+.touch-controls {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    gap: 10px;
+}
+
+.touch-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.touch-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.touch-btn:hover::before,
+.touch-btn:active::before {
+    width: 100px;
+    height: 100px;
+}
+
+.touch-btn:hover,
+.touch-btn:active {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .touch-controls {
+        display: flex;
+    }
+    
+    .game-container {
+        padding: 10px;
+    }
+    
+    #gameCanvas {
+        max-width: 100%;
+        width: 300px !important;
+        height: 450px !important;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+    }
+    
+    .game-info {
+        padding: 15px;
+        margin: 10px 0;
+    }
+    
+    .score-display {
+        font-size: 1.5rem;
+    }
+    
+    .level-display {
+        font-size: 1.2rem;
+    }
+    
+    .control-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .nav-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .game-over-content {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    .game-over-title {
+        font-size: 2rem;
+    }
+    
+    .final-score {
+        font-size: 1.5rem;
+    }
+}
+
+/* 暂停覆盖层 */
+.pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    backdrop-filter: blur(5px);
+}
+
+.pause-text {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 磁性强度指示器 */
+.magnetic-strength-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.strength-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #64B5F6, #EF5350);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* 粒子效果容器 */
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* 粒子效果 */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #60a5fa;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particle-float 2s ease-out forwards;
+}
+
+.particle.magnetic {
+    background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.6);
+}
+
+.particle.n-pole {
+    background: #3b82f6;
+    box-shadow: 0 0 6px rgba(59, 130, 246, 0.8);
+}
+
+.particle.s-pole {
+    background: #ef4444;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+}
+
+@keyframes particle-float {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateY(-25px) scale(1.2) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0) rotate(360deg);
+    }
+}
+
+/* 磁场波纹效果 */
+.magnetic-ripple {
+    position: absolute;
+    border: 2px solid rgba(59, 130, 246, 0.6);
+    border-radius: 50%;
+    animation: ripple-expand 1.5s ease-out infinite;
+}
+
+@keyframes ripple-expand {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 100px;
+        height: 100px;
+        opacity: 0;
+    }
+}
+
+/* 能量脉冲效果 */
+.energy-pulse {
+    position: relative;
+    overflow: hidden;
+}
+
+.energy-pulse::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+    animation: energy-sweep 2s ease-in-out infinite;
+}
+
+@keyframes energy-sweep {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* 磁性连接线效果 */
+.magnetic-connection {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ef4444);
+    opacity: 0.7;
+    animation: connection-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes connection-pulse {
+    0% {
+        opacity: 0.3;
+        transform: scaleY(0.5);
+    }
+    100% {
+        opacity: 0.9;
+        transform: scaleY(1.5);
+    }
+}
+
+/* 加载动画 */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #64B5F6;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 成就通知 */
+.achievement-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(100, 181, 246, 0.9);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+}
+
+.achievement-notification.show {
+    transform: translateX(0);
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    .magnetic-north {
+        background: #0066FF !important;
+        border-color: #0066FF;
+    }
+    
+    .magnetic-south {
+        background: #FF0000 !important;
+        border-color: #FF0000;
+    }
+    
+    .magnetic-neutral {
+        background: #666666 !important;
+        border-color: #666666;
+    }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* 焦点样式 */
+button:focus,
+input:focus,
+select:focus {
+    outline: 2px solid #64B5F6;
+    outline-offset: 2px;
+}
+
+/* 禁用状态 */
+.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+/* 工具提示 */
+.tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* 成就徽章样式 */
+.achievement-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #374151;
+    border: 2px solid #4b5563;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.achievement-badge:hover {
+    transform: scale(1.1);
+}
+
+.achievement-badge.earned {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    border-color: #fcd34d;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    animation: achievementGlow 2s ease-in-out infinite;
+}
+
+.achievement-badge.earned::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+@keyframes achievementGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 193, 7, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(255, 193, 7, 0.8); }
+}
+
+/* 页面切换效果 */
+.page-section {
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.5s ease-in-out;
+}
+
+.page-section.hidden {
+    opacity: 0;
+    transform: translateX(100px);
+    pointer-events: none;
+}
+
+.page-section.slide-in {
+    animation: slideIn 0.5s ease-out;
+}
+
+.page-section.slide-out {
+    animation: slideOut 0.5s ease-in;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+}

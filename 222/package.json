@@ -1,0 +1,29 @@
+{
+  "name": "magnetic-tetris",
+  "version": "1.0.0",
+  "description": "一个具有磁性效果的俄罗斯方块游戏",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8001",
+    "build": "echo 'Static site - no build needed'",
+    "start": "python -m http.server 8001"
+  },
+  "keywords": [
+    "tetris",
+    "game",
+    "magnetic",
+    "javascript",
+    "html5",
+    "canvas"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/magnetic-tetris.git"
+  },
+  "homepage": "https://magnetic-tetris.vercel.app",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
